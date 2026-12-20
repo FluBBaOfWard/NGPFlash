@@ -3,7 +3,7 @@
 ;@  NGPFlash
 ;@
 ;@  Created by Fredrik Ahlström on 2019.
-;@  Copyright © 2019-2023 Fredrik Ahlström. All rights reserved.
+;@  Copyright © 2019-2026 Fredrik Ahlström. All rights reserved.
 ;@
 ;@ ASM header for Flash memory used in NeoGeo Pocket carts.
 ;@

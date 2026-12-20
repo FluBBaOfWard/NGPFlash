@@ -3,7 +3,7 @@
 ;@  NGPFlash
 ;@
 ;@  Created by Fredrik Ahlström on 2019.
-;@  Copyright © 2019-2023 Fredrik Ahlström. All rights reserved.
+;@  Copyright © 2019-2026 Fredrik Ahlström. All rights reserved.
 ;@
 ;@ Flash memory emulation, used in NeoGeo Pocket carts.
 #ifdef __arm__
@@ -11,6 +11,9 @@
 #include "NGPFlash.i"
 #include "../TLCS900H/TLCS900H_mac.h"
 
+	.global flashSize
+
+	.global ngpFlashInit
 	.global ngpFlashReset
 	.global FlashWriteLO
 	.global FlashWriteHI
@@ -25,7 +28,6 @@
 	.global getBlockOffset
 	.global getBlockSize
 	.global getBlockFromAddress
-	.global flashSize
 	.global ReadFlashInfo
 
 	.syntax unified
@@ -38,12 +40,9 @@
 #endif
 	.align 2
 ;@----------------------------------------------------------------------------
-ngpFlashInit:				;@ Only need to be called once
-;@----------------------------------------------------------------------------
-
-	bx lr
-;@----------------------------------------------------------------------------
-ngpFlashReset:				;@ r0=flash size in bytes, r1 = flash mem ptr, r12=fptr
+ngpFlashInit:				;@ r0=flash size in bytes, r1 = flash mem ptr
+							;@ Only need to be called after rom loaded
+	.type   ngpFlashReset STT_FUNC
 ;@----------------------------------------------------------------------------
 	stmfd sp!,{r4,lr}
 	str r0,flashSize
@@ -83,6 +82,13 @@ ngpFlashReset:				;@ r0=flash size in bytes, r1 = flash mem ptr, r12=fptr
 	strbeq r1,[r0,#34]			;@ Only last block is write enabled on second chip.
 
 	ldmfd sp!,{r4,lr}
+	// Fall through
+;@----------------------------------------------------------------------------
+ngpFlashReset:
+;@----------------------------------------------------------------------------
+	mov r0,#0
+	strb r0,currentWriteCycle
+	strb r0,currentCommand
 	bx lr
 
 ;@----------------------------------------------------------------------------

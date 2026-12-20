@@ -2,6 +2,9 @@ NGPFlash revision history
 -=-=-=-=-=-=-=-=-=-=-=-=-
 
 
+V0.2.3 - 2026-12-20 (FluBBa)
+	Moved some code from reset to init.
+
 V0.2.2 - 2023-12-22 (FluBBa)
 	Fixed writing by t9mem.
 

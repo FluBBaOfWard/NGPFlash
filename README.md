@@ -1,4 +1,4 @@
-# NGPFlash V0.2.2
+# NGPFlash V0.2.3
 
 SNK Neogeo Pocket Flash chip emulator for ARM32.
 

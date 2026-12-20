@@ -3,7 +3,7 @@
 //  NGPFlash
 //
 //  Created by Fredrik Ahlström on 2019.
-//  Copyright © 2019-2023 Fredrik Ahlström. All rights reserved.
+//  Copyright © 2019-2026 Fredrik Ahlström. All rights reserved.
 //
 #ifndef NGPFLASH_HEADER
 #define NGPFLASH_HEADER
@@ -15,6 +15,13 @@ extern "C" {
 #define MAX_BLOCKS (35)
 
 extern u32 flashSize;
+
+/**
+ * Setup protected/dirty blocks and reset.
+ * @param  flashSize: Flash size in bytes.
+ * @param  flashMemPtr: Pointer to ROM/Flash mem.
+ */
+void ngpFlashInit(int flashSize, void *flashMemPtr);
 
 /**
  * Check if a flash block is modifed compared to original file.
